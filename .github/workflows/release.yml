@@ -1,0 +1,31 @@
+name: Publish sideload package
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[publish]')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download and verify HAP
+        run: |
+          set -euo pipefail
+          curl -fL --retry 5 --retry-all-errors --connect-timeout 20 -o TapTap-Lite-v2.7.1-unsigned.hap "https://aka.doubaocdn.com/s/i9lknnXVir"
+          echo "9c3c44ddc87e6e5266074e4b208397adab89731373cf8100145aa6693761a994  TapTap-Lite-v2.7.1-unsigned.hap" | sha256sum -c -
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          if gh release view v2.7.1 >/dev/null 2>&1; then
+            gh release upload v2.7.1 TapTap-Lite-v2.7.1-unsigned.hap --clobber
+          else
+            gh release create v2.7.1 TapTap-Lite-v2.7.1-unsigned.hap --title "TapTap Lite v2.7.1" --notes-file RELEASE_NOTES_v2.7.1.md
+          fi
