@@ -17,15 +17,15 @@ jobs:
       - name: Download and verify HAP
         run: |
           set -euo pipefail
-          curl -fL --retry 5 --retry-all-errors --connect-timeout 20 -o TapTap-Lite-v2.9.11-unsigned.hap "https://aka.doubaocdn.com/s/R2ZJoSw4vJ"
-          echo "DF016F98C6F5D21C5373CF50E7EC75BB70D9F55605CB6A64A4ADA114DED4BFE2  TapTap-Lite-v2.9.11-unsigned.hap" | sha256sum -c -
+          curl -fL --retry 5 --retry-all-errors --connect-timeout 20 -o TapTap-Lite-v2.9.12-unsigned.hap "https://aka.doubaocdn.com/s/RBv9bGp6Ao"
+          echo "08CFAF19D0DD79B1E9828B6B092E4EC91A52B107C44725C56667C040BE5B1948  TapTap-Lite-v2.9.12-unsigned.hap" | sha256sum -c -
       - name: Publish GitHub Release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          if gh release view v2.9.11 >/dev/null 2>&1; then
-            gh release upload v2.9.11 TapTap-Lite-v2.9.11-unsigned.hap --clobber
+          if gh release view v2.9.12 >/dev/null 2>&1; then
+            gh release upload v2.9.12 TapTap-Lite-v2.9.12-unsigned.hap --clobber
           else
-            gh release create v2.9.11 TapTap-Lite-v2.9.11-unsigned.hap --title "TapTap Lite v2.9.11" --notes-file RELEASE_NOTES_v2.9.11.md
+            gh release create v2.9.12 TapTap-Lite-v2.9.12-unsigned.hap --title "TapTap Lite v2.9.12" --notes-file RELEASE_NOTES_v2.9.12.md
           fi
